@@ -58,7 +58,9 @@ public class Validation {
     
     REGEX("Regex"),
     
-    NONE("None");
+    NONE("None"),
+    
+    CUSTOM_FORMAT("CustomFormat");
 
     private String value;
 

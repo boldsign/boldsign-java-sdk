@@ -1273,7 +1273,7 @@ public class Example {
 
 <a id="getEmbeddedSignLink"></a>
 # **getEmbeddedSignLink**
-> EmbeddedSigningLink getEmbeddedSignLink(documentId, signerEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl)
+> EmbeddedSigningLink getEmbeddedSignLink(documentId, signerEmail, witnessEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl)
 
 Get sign link for Embedded Sign.
 
@@ -1297,13 +1297,14 @@ public class Example {
 
     String documentId = "documentId_example"; // String | 
     String signerEmail = "signerEmail_example"; // String | 
+    String witnessEmail = "witnessEmail_example"; // String | 
     String countryCode = "countryCode_example"; // String | 
     String phoneNumber = "phoneNumber_example"; // String | 
     OffsetDateTime signLinkValidTill = OffsetDateTime.now(); // OffsetDateTime | 
     URI redirectUrl = new URI(); // URI | 
     
     try {
-      EmbeddedSigningLink result = apiInstance.getEmbeddedSignLink(documentId, signerEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl);
+      EmbeddedSigningLink result = apiInstance.getEmbeddedSignLink(documentId, signerEmail, witnessEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DocumentApi#getEmbeddedSignLink");
@@ -1322,6 +1323,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **documentId** | **String**|  | |
 | **signerEmail** | **String**|  | [optional] |
+| **witnessEmail** | **String**|  | [optional] |
 | **countryCode** | **String**|  | [optional] |
 | **phoneNumber** | **String**|  | [optional] |
 | **signLinkValidTill** | **OffsetDateTime**|  | [optional] |

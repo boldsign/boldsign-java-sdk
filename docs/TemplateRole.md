@@ -27,6 +27,8 @@
 |**allowRoleDelete** | **Boolean** |  |  [optional] |
 |**recipientNotificationSettings** | [**RecipientNotificationSettings**](RecipientNotificationSettings.md) |  |  [optional] |
 |**enableQes** | **Boolean** |  |  [optional] |
+|**witnesses** | [**List&lt;DocumentWitness&gt;**](DocumentWitness.md) |  |  [optional] |
+|**witnessSettings** | [**WitnessSettings**](WitnessSettings.md) |  |  [optional] |
 
 
 

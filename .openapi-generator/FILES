@@ -42,11 +42,13 @@ docs/CreateTeamRequest.md
 docs/CreateTemplateRequest.md
 docs/CreateUser.md
 docs/Creators.md
+docs/CurrencyFormatSettings.md
 docs/CustomDomainSettings.md
 docs/CustomFieldApi.md
 docs/CustomFieldCollection.md
 docs/CustomFieldMessage.md
 docs/CustomFormField.md
+docs/CustomFormatSettings.md
 docs/Date.md
 docs/DeleteCustomFieldReply.md
 docs/Document.md
@@ -71,11 +73,16 @@ docs/DocumentSigner.md
 docs/DocumentSignerDetails.md
 docs/DocumentSignerWebhookModel.md
 docs/DocumentTags.md
+docs/DocumentWitness.md
+docs/DocumentWitnessDetails.md
+docs/DocumentWitnessWebhookModel.md
 docs/DownloadImageRequest.md
 docs/EditDocumentFile.md
 docs/EditDocumentJsonFile.md
 docs/EditDocumentRequest.md
 docs/EditDocumentSigner.md
+docs/EditDocumentWitness.md
+docs/EditDocumentWitnessSettings.md
 docs/EditFormField.md
 docs/EditSenderIdentityRequest.md
 docs/EditTemplateRequest.md
@@ -138,6 +145,7 @@ docs/KbaSignerWebhookModel.md
 docs/MergeAndSendForSignForm.md
 docs/ModificationDetails.md
 docs/NotificationSettings.md
+docs/NumberFormatSettings.md
 docs/PageDetails.md
 docs/PhoneNumber.md
 docs/PhoneNumberWebhookModel.md
@@ -191,6 +199,7 @@ docs/TemplateGroupSignerWebhookModel.md
 docs/TemplateProperties.md
 docs/TemplateRecords.md
 docs/TemplateRole.md
+docs/TemplateRoleWitness.md
 docs/TemplateSender.md
 docs/TemplateSenderDetail.md
 docs/TemplateSenderDetails.md
@@ -203,6 +212,8 @@ docs/TemplateSignerDetails.md
 docs/TemplateTag.md
 docs/TemplateTeamShare.md
 docs/TemplateTeamShareRequest.md
+docs/TemplateWitnessDetails.md
+docs/TemplateWitnessWebhookModel.md
 docs/TextTagDefinition.md
 docs/TextTagOffset.md
 docs/UpdateGroupContact.md
@@ -221,6 +232,9 @@ docs/WebhookActorDetails.md
 docs/WebhookContext.md
 docs/WebhookEvent.md
 docs/WebhookEventMetadata.md
+docs/WitnessSettings.md
+docs/WitnessSettingsDetails.md
+docs/WitnessSettingsWebhookModel.md
 git_push.sh
 gradle.properties
 gradle/wrapper/gradle-wrapper.jar
@@ -293,10 +307,12 @@ src/main/java/com/boldsign/model/CreateTeamRequest.java
 src/main/java/com/boldsign/model/CreateTemplateRequest.java
 src/main/java/com/boldsign/model/CreateUser.java
 src/main/java/com/boldsign/model/Creators.java
+src/main/java/com/boldsign/model/CurrencyFormatSettings.java
 src/main/java/com/boldsign/model/CustomDomainSettings.java
 src/main/java/com/boldsign/model/CustomFieldCollection.java
 src/main/java/com/boldsign/model/CustomFieldMessage.java
 src/main/java/com/boldsign/model/CustomFormField.java
+src/main/java/com/boldsign/model/CustomFormatSettings.java
 src/main/java/com/boldsign/model/Date.java
 src/main/java/com/boldsign/model/DeleteCustomFieldReply.java
 src/main/java/com/boldsign/model/Document.java
@@ -320,11 +336,16 @@ src/main/java/com/boldsign/model/DocumentSigner.java
 src/main/java/com/boldsign/model/DocumentSignerDetails.java
 src/main/java/com/boldsign/model/DocumentSignerWebhookModel.java
 src/main/java/com/boldsign/model/DocumentTags.java
+src/main/java/com/boldsign/model/DocumentWitness.java
+src/main/java/com/boldsign/model/DocumentWitnessDetails.java
+src/main/java/com/boldsign/model/DocumentWitnessWebhookModel.java
 src/main/java/com/boldsign/model/DownloadImageRequest.java
 src/main/java/com/boldsign/model/EditDocumentFile.java
 src/main/java/com/boldsign/model/EditDocumentJsonFile.java
 src/main/java/com/boldsign/model/EditDocumentRequest.java
 src/main/java/com/boldsign/model/EditDocumentSigner.java
+src/main/java/com/boldsign/model/EditDocumentWitness.java
+src/main/java/com/boldsign/model/EditDocumentWitnessSettings.java
 src/main/java/com/boldsign/model/EditFormField.java
 src/main/java/com/boldsign/model/EditSenderIdentityRequest.java
 src/main/java/com/boldsign/model/EditTemplateRequest.java
@@ -385,6 +406,7 @@ src/main/java/com/boldsign/model/KbaSignerWebhookModel.java
 src/main/java/com/boldsign/model/MergeAndSendForSignForm.java
 src/main/java/com/boldsign/model/ModificationDetails.java
 src/main/java/com/boldsign/model/NotificationSettings.java
+src/main/java/com/boldsign/model/NumberFormatSettings.java
 src/main/java/com/boldsign/model/PageDetails.java
 src/main/java/com/boldsign/model/PhoneNumber.java
 src/main/java/com/boldsign/model/PhoneNumberWebhookModel.java
@@ -434,6 +456,7 @@ src/main/java/com/boldsign/model/TemplateGroupSignerWebhookModel.java
 src/main/java/com/boldsign/model/TemplateProperties.java
 src/main/java/com/boldsign/model/TemplateRecords.java
 src/main/java/com/boldsign/model/TemplateRole.java
+src/main/java/com/boldsign/model/TemplateRoleWitness.java
 src/main/java/com/boldsign/model/TemplateSender.java
 src/main/java/com/boldsign/model/TemplateSenderDetail.java
 src/main/java/com/boldsign/model/TemplateSenderDetails.java
@@ -446,6 +469,8 @@ src/main/java/com/boldsign/model/TemplateSignerDetails.java
 src/main/java/com/boldsign/model/TemplateTag.java
 src/main/java/com/boldsign/model/TemplateTeamShare.java
 src/main/java/com/boldsign/model/TemplateTeamShareRequest.java
+src/main/java/com/boldsign/model/TemplateWitnessDetails.java
+src/main/java/com/boldsign/model/TemplateWitnessWebhookModel.java
 src/main/java/com/boldsign/model/TextTagDefinition.java
 src/main/java/com/boldsign/model/TextTagOffset.java
 src/main/java/com/boldsign/model/UpdateGroupContact.java
@@ -463,3 +488,6 @@ src/main/java/com/boldsign/model/WebhookActorDetails.java
 src/main/java/com/boldsign/model/WebhookContext.java
 src/main/java/com/boldsign/model/WebhookEvent.java
 src/main/java/com/boldsign/model/WebhookEventMetadata.java
+src/main/java/com/boldsign/model/WitnessSettings.java
+src/main/java/com/boldsign/model/WitnessSettingsDetails.java
+src/main/java/com/boldsign/model/WitnessSettingsWebhookModel.java

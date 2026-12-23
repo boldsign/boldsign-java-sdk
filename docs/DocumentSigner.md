@@ -32,6 +32,8 @@
 |**authenticationRetryCount** | **Integer** |  |  [optional] |
 |**enableQes** | **Boolean** |  |  [optional] |
 |**authenticationSettings** | [**AuthenticationSettings**](AuthenticationSettings.md) |  |  [optional] |
+|**witnesses** | [**List&lt;DocumentWitness&gt;**](DocumentWitness.md) |  |  [optional] |
+|**witnessSettings** | [**WitnessSettings**](WitnessSettings.md) |  |  [optional] |
 
 
 

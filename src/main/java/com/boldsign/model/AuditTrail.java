@@ -262,7 +262,11 @@ public class AuditTrail {
     
     KBA_ADDED("KBAAdded"),
     
-    KBA_REMOVED("KBARemoved");
+    KBA_REMOVED("KBARemoved"),
+    
+    WITNESS_ADDED("WitnessAdded"),
+    
+    WITNESS_MODIFIED("WitnessModified");
 
     private String value;
 

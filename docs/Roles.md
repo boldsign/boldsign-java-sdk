@@ -33,6 +33,8 @@
 |**recipientNotificationSettings** | [**RecipientNotificationSettings**](RecipientNotificationSettings.md) |  |  [optional] |
 |**enableQes** | **Boolean** |  |  [optional] |
 |**groupSigners** | [**List&lt;TemplateGroupSigner&gt;**](TemplateGroupSigner.md) |  |  [optional] |
+|**witnesses** | [**List&lt;TemplateRoleWitness&gt;**](TemplateRoleWitness.md) |  |  [optional] |
+|**witnessSettings** | [**WitnessSettingsDetails**](WitnessSettingsDetails.md) |  |  [optional] |
 
 
 
