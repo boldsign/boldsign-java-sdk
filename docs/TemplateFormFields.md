@@ -45,6 +45,10 @@
 |**backgroundHexColor** | **String** |  |  [optional] |
 |**tabIndex** | **Integer** |  |  [optional] |
 |**formulaFieldSettings** | [**FormulaFieldSettings**](FormulaFieldSettings.md) |  |  [optional] |
+|**numberFormatSettings** | [**NumberFormatSettings**](NumberFormatSettings.md) |  |  [optional] |
+|**currencyFormatSettings** | [**CurrencyFormatSettings**](CurrencyFormatSettings.md) |  |  [optional] |
+|**customFormatSettings** | [**CustomFormatSettings**](CustomFormatSettings.md) |  |  [optional] |
+|**formulaFormatType** | [**FormulaFormatTypeEnum**](#FormulaFormatTypeEnum) |  |  [optional] |
 |**resizeOption** | [**ResizeOptionEnum**](#ResizeOptionEnum) |  |  [optional] |
 |**allowEditFormField** | **Boolean** |  |  [optional] |
 |**allowDeleteFormField** | **Boolean** |  |  [optional] |
@@ -63,6 +67,7 @@
 | EMAIL_ADDRESS | &quot;EmailAddress&quot; |
 | CURRENCY | &quot;Currency&quot; |
 | CUSTOM_REGEX | &quot;CustomRegex&quot; |
+| CUSTOM_FORMAT | &quot;CustomFormat&quot; |
 
 
 
@@ -82,6 +87,17 @@
 |---- | -----|
 | LTR | &quot;LTR&quot; |
 | RTL | &quot;RTL&quot; |
+
+
+
+## Enum: FormulaFormatTypeEnum
+
+| Name | Value |
+|---- | -----|
+| NONE | &quot;None&quot; |
+| NUMBER | &quot;Number&quot; |
+| DATE_TIME | &quot;DateTime&quot; |
+| CURRENCY | &quot;Currency&quot; |
 
 
 

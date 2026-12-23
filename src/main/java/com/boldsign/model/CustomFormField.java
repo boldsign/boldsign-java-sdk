@@ -16,9 +16,12 @@ package com.boldsign.model;
 import java.util.Objects;
 import com.boldsign.model.AttachmentInfo;
 import com.boldsign.model.CheckboxValidationSettings;
+import com.boldsign.model.CurrencyFormatSettings;
+import com.boldsign.model.CustomFormatSettings;
 import com.boldsign.model.EditableDateFieldSettings;
 import com.boldsign.model.GroupOption;
 import com.boldsign.model.ImageInfo;
+import com.boldsign.model.NumberFormatSettings;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -271,7 +274,9 @@ public class CustomFormField {
     
     CURRENCY("Currency"),
     
-    CUSTOM_REGEX("CustomRegex");
+    CUSTOM_REGEX("CustomRegex"),
+    
+    CUSTOM_FORMAT("CustomFormat");
 
     private String value;
 
@@ -555,6 +560,78 @@ public class CustomFormField {
   public static final String SERIALIZED_NAME_IS_MASKED = "isMasked";
   @SerializedName(SERIALIZED_NAME_IS_MASKED)
   private Boolean isMasked = false;
+
+  public static final String SERIALIZED_NAME_NUMBER_FORMAT_SETTINGS = "numberFormatSettings";
+  @SerializedName(SERIALIZED_NAME_NUMBER_FORMAT_SETTINGS)
+  private NumberFormatSettings numberFormatSettings;
+
+  public static final String SERIALIZED_NAME_CURRENCY_FORMAT_SETTINGS = "currencyFormatSettings";
+  @SerializedName(SERIALIZED_NAME_CURRENCY_FORMAT_SETTINGS)
+  private CurrencyFormatSettings currencyFormatSettings;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FORMAT_SETTINGS = "customFormatSettings";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FORMAT_SETTINGS)
+  private CustomFormatSettings customFormatSettings;
+
+  /**
+   * Gets or Sets formulaFormatType
+   */
+  @JsonAdapter(FormulaFormatTypeEnum.Adapter.class)
+  public enum FormulaFormatTypeEnum {
+    NONE("None"),
+    
+    NUMBER("Number"),
+    
+    DATE_TIME("DateTime"),
+    
+    CURRENCY("Currency");
+
+    private String value;
+
+    FormulaFormatTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static FormulaFormatTypeEnum fromValue(String value) {
+      for (FormulaFormatTypeEnum b : FormulaFormatTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<FormulaFormatTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final FormulaFormatTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public FormulaFormatTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return FormulaFormatTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      FormulaFormatTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_FORMULA_FORMAT_TYPE = "formulaFormatType";
+  @SerializedName(SERIALIZED_NAME_FORMULA_FORMAT_TYPE)
+  private FormulaFormatTypeEnum formulaFormatType;
 
   public CustomFormField() {
   }
@@ -1264,6 +1341,82 @@ public class CustomFormField {
   }
 
 
+  public CustomFormField numberFormatSettings(NumberFormatSettings numberFormatSettings) {
+    this.numberFormatSettings = numberFormatSettings;
+    return this;
+  }
+
+  /**
+   * Get numberFormatSettings
+   * @return numberFormatSettings
+   */
+  @javax.annotation.Nullable
+  public NumberFormatSettings getNumberFormatSettings() {
+    return numberFormatSettings;
+  }
+
+  public void setNumberFormatSettings(NumberFormatSettings numberFormatSettings) {
+    this.numberFormatSettings = numberFormatSettings;
+  }
+
+
+  public CustomFormField currencyFormatSettings(CurrencyFormatSettings currencyFormatSettings) {
+    this.currencyFormatSettings = currencyFormatSettings;
+    return this;
+  }
+
+  /**
+   * Get currencyFormatSettings
+   * @return currencyFormatSettings
+   */
+  @javax.annotation.Nullable
+  public CurrencyFormatSettings getCurrencyFormatSettings() {
+    return currencyFormatSettings;
+  }
+
+  public void setCurrencyFormatSettings(CurrencyFormatSettings currencyFormatSettings) {
+    this.currencyFormatSettings = currencyFormatSettings;
+  }
+
+
+  public CustomFormField customFormatSettings(CustomFormatSettings customFormatSettings) {
+    this.customFormatSettings = customFormatSettings;
+    return this;
+  }
+
+  /**
+   * Get customFormatSettings
+   * @return customFormatSettings
+   */
+  @javax.annotation.Nullable
+  public CustomFormatSettings getCustomFormatSettings() {
+    return customFormatSettings;
+  }
+
+  public void setCustomFormatSettings(CustomFormatSettings customFormatSettings) {
+    this.customFormatSettings = customFormatSettings;
+  }
+
+
+  public CustomFormField formulaFormatType(FormulaFormatTypeEnum formulaFormatType) {
+    this.formulaFormatType = formulaFormatType;
+    return this;
+  }
+
+  /**
+   * Get formulaFormatType
+   * @return formulaFormatType
+   */
+  @javax.annotation.Nullable
+  public FormulaFormatTypeEnum getFormulaFormatType() {
+    return formulaFormatType;
+  }
+
+  public void setFormulaFormatType(FormulaFormatTypeEnum formulaFormatType) {
+    this.formulaFormatType = formulaFormatType;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -1309,12 +1462,16 @@ public class CustomFormField {
         Objects.equals(this.restrictIdPrefixChange, customFormField.restrictIdPrefixChange) &&
         Objects.equals(this.backgroundHexColor, customFormField.backgroundHexColor) &&
         Objects.equals(this.resizeOption, customFormField.resizeOption) &&
-        Objects.equals(this.isMasked, customFormField.isMasked);
+        Objects.equals(this.isMasked, customFormField.isMasked) &&
+        Objects.equals(this.numberFormatSettings, customFormField.numberFormatSettings) &&
+        Objects.equals(this.currencyFormatSettings, customFormField.currencyFormatSettings) &&
+        Objects.equals(this.customFormatSettings, customFormField.customFormatSettings) &&
+        Objects.equals(this.formulaFormatType, customFormField.formulaFormatType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fieldType, width, height, isRequired, isReadOnly, value, fontSize, font, groupOptions, checkboxValidationSettings, fontHexColor, isBoldFont, isItalicFont, isUnderLineFont, lineHeight, characterLimit, placeHolder, validationType, validationCustomRegex, validationCustomRegexMessage, dateFormat, timeFormat, imageInfo, attachmentInfo, editableDateFieldSettings, hyperlinkText, dataSyncTag, dropdownOptions, textAlign, textDirection, characterSpacing, idPrefix, restrictIdPrefixChange, backgroundHexColor, resizeOption, isMasked);
+    return Objects.hash(fieldType, width, height, isRequired, isReadOnly, value, fontSize, font, groupOptions, checkboxValidationSettings, fontHexColor, isBoldFont, isItalicFont, isUnderLineFont, lineHeight, characterLimit, placeHolder, validationType, validationCustomRegex, validationCustomRegexMessage, dateFormat, timeFormat, imageInfo, attachmentInfo, editableDateFieldSettings, hyperlinkText, dataSyncTag, dropdownOptions, textAlign, textDirection, characterSpacing, idPrefix, restrictIdPrefixChange, backgroundHexColor, resizeOption, isMasked, numberFormatSettings, currencyFormatSettings, customFormatSettings, formulaFormatType);
   }
 
   @Override
@@ -1357,6 +1514,10 @@ public class CustomFormField {
     sb.append("    backgroundHexColor: ").append(toIndentedString(backgroundHexColor)).append("\n");
     sb.append("    resizeOption: ").append(toIndentedString(resizeOption)).append("\n");
     sb.append("    isMasked: ").append(toIndentedString(isMasked)).append("\n");
+    sb.append("    numberFormatSettings: ").append(toIndentedString(numberFormatSettings)).append("\n");
+    sb.append("    currencyFormatSettings: ").append(toIndentedString(currencyFormatSettings)).append("\n");
+    sb.append("    customFormatSettings: ").append(toIndentedString(customFormatSettings)).append("\n");
+    sb.append("    formulaFormatType: ").append(toIndentedString(formulaFormatType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -2166,6 +2327,86 @@ public class CustomFormField {
           map.put("isMasked", JSON.serialize(isMasked));
         }
     }
+    if (numberFormatSettings != null) {
+        if (isFileTypeOrListOfFiles(numberFormatSettings)) {
+            fileTypeFound = true;
+        }
+
+        if (numberFormatSettings.getClass().equals(java.io.File.class) ||
+            numberFormatSettings.getClass().equals(Integer.class) ||
+            numberFormatSettings.getClass().equals(String.class) ||
+            numberFormatSettings.getClass().equals(java.net.URI.class)||
+            numberFormatSettings.getClass().isEnum()) {
+            map.put("numberFormatSettings", numberFormatSettings);
+        } else if (isListOfFile(numberFormatSettings)) {
+            for(int i = 0; i< getListSize(numberFormatSettings); i++) {
+                map.put("numberFormatSettings", numberFormatSettings);
+            }
+        }
+        else {
+          map.put("numberFormatSettings", JSON.serialize(numberFormatSettings));
+        }
+    }
+    if (currencyFormatSettings != null) {
+        if (isFileTypeOrListOfFiles(currencyFormatSettings)) {
+            fileTypeFound = true;
+        }
+
+        if (currencyFormatSettings.getClass().equals(java.io.File.class) ||
+            currencyFormatSettings.getClass().equals(Integer.class) ||
+            currencyFormatSettings.getClass().equals(String.class) ||
+            currencyFormatSettings.getClass().equals(java.net.URI.class)||
+            currencyFormatSettings.getClass().isEnum()) {
+            map.put("currencyFormatSettings", currencyFormatSettings);
+        } else if (isListOfFile(currencyFormatSettings)) {
+            for(int i = 0; i< getListSize(currencyFormatSettings); i++) {
+                map.put("currencyFormatSettings", currencyFormatSettings);
+            }
+        }
+        else {
+          map.put("currencyFormatSettings", JSON.serialize(currencyFormatSettings));
+        }
+    }
+    if (customFormatSettings != null) {
+        if (isFileTypeOrListOfFiles(customFormatSettings)) {
+            fileTypeFound = true;
+        }
+
+        if (customFormatSettings.getClass().equals(java.io.File.class) ||
+            customFormatSettings.getClass().equals(Integer.class) ||
+            customFormatSettings.getClass().equals(String.class) ||
+            customFormatSettings.getClass().equals(java.net.URI.class)||
+            customFormatSettings.getClass().isEnum()) {
+            map.put("customFormatSettings", customFormatSettings);
+        } else if (isListOfFile(customFormatSettings)) {
+            for(int i = 0; i< getListSize(customFormatSettings); i++) {
+                map.put("customFormatSettings", customFormatSettings);
+            }
+        }
+        else {
+          map.put("customFormatSettings", JSON.serialize(customFormatSettings));
+        }
+    }
+    if (formulaFormatType != null) {
+        if (isFileTypeOrListOfFiles(formulaFormatType)) {
+            fileTypeFound = true;
+        }
+
+        if (formulaFormatType.getClass().equals(java.io.File.class) ||
+            formulaFormatType.getClass().equals(Integer.class) ||
+            formulaFormatType.getClass().equals(String.class) ||
+            formulaFormatType.getClass().equals(java.net.URI.class)||
+            formulaFormatType.getClass().isEnum()) {
+            map.put("formulaFormatType", formulaFormatType);
+        } else if (isListOfFile(formulaFormatType)) {
+            for(int i = 0; i< getListSize(formulaFormatType); i++) {
+                map.put("formulaFormatType", formulaFormatType);
+            }
+        }
+        else {
+          map.put("formulaFormatType", JSON.serialize(formulaFormatType));
+        }
+    }
     } catch (Exception e) {
         throw new ApiException(e);
     }
@@ -2263,6 +2504,10 @@ public class CustomFormField {
     openapiFields.add("backgroundHexColor");
     openapiFields.add("resizeOption");
     openapiFields.add("isMasked");
+    openapiFields.add("numberFormatSettings");
+    openapiFields.add("currencyFormatSettings");
+    openapiFields.add("customFormatSettings");
+    openapiFields.add("formulaFormatType");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -2396,6 +2641,25 @@ public class CustomFormField {
       // validate the optional field `resizeOption`
       if (jsonObj.get("resizeOption") != null && !jsonObj.get("resizeOption").isJsonNull()) {
         ResizeOptionEnum.validateJsonElement(jsonObj.get("resizeOption"));
+      }
+      // validate the optional field `numberFormatSettings`
+      if (jsonObj.get("numberFormatSettings") != null && !jsonObj.get("numberFormatSettings").isJsonNull()) {
+        NumberFormatSettings.validateJsonElement(jsonObj.get("numberFormatSettings"));
+      }
+      // validate the optional field `currencyFormatSettings`
+      if (jsonObj.get("currencyFormatSettings") != null && !jsonObj.get("currencyFormatSettings").isJsonNull()) {
+        CurrencyFormatSettings.validateJsonElement(jsonObj.get("currencyFormatSettings"));
+      }
+      // validate the optional field `customFormatSettings`
+      if (jsonObj.get("customFormatSettings") != null && !jsonObj.get("customFormatSettings").isJsonNull()) {
+        CustomFormatSettings.validateJsonElement(jsonObj.get("customFormatSettings"));
+      }
+      if ((jsonObj.get("formulaFormatType") != null && !jsonObj.get("formulaFormatType").isJsonNull()) && !jsonObj.get("formulaFormatType").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `formulaFormatType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("formulaFormatType").toString()));
+      }
+      // validate the optional field `formulaFormatType`
+      if (jsonObj.get("formulaFormatType") != null && !jsonObj.get("formulaFormatType").isJsonNull()) {
+        FormulaFormatTypeEnum.validateJsonElement(jsonObj.get("formulaFormatType"));
       }
   }
 

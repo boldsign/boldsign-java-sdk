@@ -30,12 +30,16 @@
 |**offset** | [**TextTagOffset**](TextTagOffset.md) |  |  [optional] |
 |**label** | **String** |  |  [optional] |
 |**tabIndex** | **Integer** |  |  [optional] |
+|**formulaFieldSettings** | [**FormulaFieldSettings**](FormulaFieldSettings.md) |  |  [optional] |
+|**numberFormatSettings** | [**NumberFormatSettings**](NumberFormatSettings.md) |  |  [optional] |
+|**currencyFormatSettings** | [**CurrencyFormatSettings**](CurrencyFormatSettings.md) |  |  [optional] |
+|**customFormatSettings** | [**CustomFormatSettings**](CustomFormatSettings.md) |  |  [optional] |
+|**formulaFormatType** | [**FormulaFormatTypeEnum**](#FormulaFormatTypeEnum) |  |  [optional] |
 |**dataSyncTag** | **String** |  |  [optional] |
 |**textAlign** | [**TextAlignEnum**](#TextAlignEnum) |  |  [optional] |
 |**textDirection** | [**TextDirectionEnum**](#TextDirectionEnum) |  |  [optional] |
 |**characterSpacing** | **Float** |  |  [optional] |
 |**characterLimit** | **Integer** |  |  [optional] |
-|**formulaFieldSettings** | [**FormulaFieldSettings**](FormulaFieldSettings.md) |  |  [optional] |
 |**resizeOption** | [**ResizeOptionEnum**](#ResizeOptionEnum) |  |  [optional] |
 |**collaborationSettings** | [**CollaborationSettings**](CollaborationSettings.md) |  |  [optional] |
 |**isMasked** | **Boolean** |  |  [optional] |
@@ -63,6 +67,17 @@
 | COMPANY | &quot;Company&quot; |
 | FORMULA | &quot;Formula&quot; |
 | DRAWING | &quot;Drawing&quot; |
+
+
+
+## Enum: FormulaFormatTypeEnum
+
+| Name | Value |
+|---- | -----|
+| NONE | &quot;None&quot; |
+| NUMBER | &quot;Number&quot; |
+| DATE_TIME | &quot;DateTime&quot; |
+| CURRENCY | &quot;Currency&quot; |
 
 
 

@@ -22,6 +22,7 @@
 | CURRENCY | &quot;Currency&quot; |
 | REGEX | &quot;Regex&quot; |
 | NONE | &quot;None&quot; |
+| CUSTOM_FORMAT | &quot;CustomFormat&quot; |
 
 
 

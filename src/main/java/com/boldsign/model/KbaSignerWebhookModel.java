@@ -20,7 +20,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -56,6 +58,10 @@ public class KbaSignerWebhookModel {
   public static final String SERIALIZED_NAME_NAME_MATCHER = "nameMatcher";
   @SerializedName(SERIALIZED_NAME_NAME_MATCHER)
   private String nameMatcher;
+
+  public static final String SERIALIZED_NAME_REQUIRED_PERSONAL_DETAILS = "requiredPersonalDetails";
+  @SerializedName(SERIALIZED_NAME_REQUIRED_PERSONAL_DETAILS)
+  private List<String> requiredPersonalDetails;
 
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -121,6 +127,33 @@ public class KbaSignerWebhookModel {
   }
 
 
+  public KbaSignerWebhookModel requiredPersonalDetails(List<String> requiredPersonalDetails) {
+    this.requiredPersonalDetails = requiredPersonalDetails;
+    return this;
+  }
+
+  public KbaSignerWebhookModel addRequiredPersonalDetailsItem(String requiredPersonalDetailsItem) {
+    if (this.requiredPersonalDetails == null) {
+      this.requiredPersonalDetails = new ArrayList<>();
+    }
+    this.requiredPersonalDetails.add(requiredPersonalDetailsItem);
+    return this;
+  }
+
+  /**
+   * Get requiredPersonalDetails
+   * @return requiredPersonalDetails
+   */
+  @javax.annotation.Nullable
+  public List<String> getRequiredPersonalDetails() {
+    return requiredPersonalDetails;
+  }
+
+  public void setRequiredPersonalDetails(List<String> requiredPersonalDetails) {
+    this.requiredPersonalDetails = requiredPersonalDetails;
+  }
+
+
   public KbaSignerWebhookModel status(String status) {
     this.status = status;
     return this;
@@ -153,12 +186,13 @@ public class KbaSignerWebhookModel {
     return Objects.equals(this.type, kbaSignerWebhookModel.type) &&
         Objects.equals(this.maximumRetryCount, kbaSignerWebhookModel.maximumRetryCount) &&
         Objects.equals(this.nameMatcher, kbaSignerWebhookModel.nameMatcher) &&
+        Objects.equals(this.requiredPersonalDetails, kbaSignerWebhookModel.requiredPersonalDetails) &&
         Objects.equals(this.status, kbaSignerWebhookModel.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, maximumRetryCount, nameMatcher, status);
+    return Objects.hash(type, maximumRetryCount, nameMatcher, requiredPersonalDetails, status);
   }
 
   @Override
@@ -168,6 +202,7 @@ public class KbaSignerWebhookModel {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    maximumRetryCount: ").append(toIndentedString(maximumRetryCount)).append("\n");
     sb.append("    nameMatcher: ").append(toIndentedString(nameMatcher)).append("\n");
+    sb.append("    requiredPersonalDetails: ").append(toIndentedString(requiredPersonalDetails)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -234,6 +269,67 @@ public class KbaSignerWebhookModel {
         }
         else {
           map.put("nameMatcher", JSON.serialize(nameMatcher));
+        }
+    }
+    if (requiredPersonalDetails != null) {
+        if (isFileTypeOrListOfFiles(requiredPersonalDetails)) {
+            fileTypeFound = true;
+        }
+
+        if (requiredPersonalDetails.getClass().equals(java.io.File.class) ||
+            requiredPersonalDetails.getClass().equals(Integer.class) ||
+            requiredPersonalDetails.getClass().equals(String.class) ||
+            requiredPersonalDetails.getClass().equals(java.net.URI.class)||
+            requiredPersonalDetails.getClass().isEnum()) {
+            map.put("requiredPersonalDetails", requiredPersonalDetails);
+        } else if (isListOfFile(requiredPersonalDetails)) {
+            for(int i = 0; i< getListSize(requiredPersonalDetails); i++) {
+                map.put("requiredPersonalDetails", requiredPersonalDetails);
+            }
+        }
+        else {
+          List<String> objectList = new ArrayList<String>();
+          int index = 0;
+          for(Object item : requiredPersonalDetails) {
+            if(item instanceof URI || item instanceof String || item instanceof Integer || item instanceof Enum) {
+              objectList.add(item.toString());
+            }
+            else if (hasFileField(item.getClass())) {
+              Class<?> clazz = item.getClass();
+
+              @SuppressWarnings("unchecked")
+              Set<String> fields =
+                  (Set<String>) clazz.getField("openapiFields").get(null);
+
+              for (String field : fields) {
+                  Method getter =
+                      clazz.getMethod(
+                          "get" + field.substring(0,1).toUpperCase()
+                          + field.substring(1));
+
+                  Object value = getter.invoke(item);
+
+                  if (value != null) {
+                      if (java.io.File.class.isAssignableFrom(getter.getReturnType())) {
+                          fileTypeFound = true;
+                      }
+
+                      map.put(
+                          "requiredPersonalDetails[" + index + "]." + field,
+                          value
+                      );
+                  }
+              }
+            }
+            else {
+              String objectData = JSON.serialize(item);
+              objectList.add(objectData);
+            }
+            index++;
+          }
+          if (!objectList.isEmpty()) {
+            map.put("requiredPersonalDetails", objectList);
+          }
         }
     }
     if (status != null) {
@@ -320,6 +416,7 @@ public class KbaSignerWebhookModel {
     openapiFields.add("type");
     openapiFields.add("maximumRetryCount");
     openapiFields.add("nameMatcher");
+    openapiFields.add("requiredPersonalDetails");
     openapiFields.add("status");
 
     // a set of required properties/fields (JSON key names)
@@ -345,6 +442,10 @@ public class KbaSignerWebhookModel {
       }
       if ((jsonObj.get("nameMatcher") != null && !jsonObj.get("nameMatcher").isJsonNull()) && !jsonObj.get("nameMatcher").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `nameMatcher` to be a primitive type in the JSON string but got `%s`", jsonObj.get("nameMatcher").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("requiredPersonalDetails") != null && !jsonObj.get("requiredPersonalDetails").isJsonNull() && !jsonObj.get("requiredPersonalDetails").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `requiredPersonalDetails` to be an array in the JSON string but got `%s`", jsonObj.get("requiredPersonalDetails").toString()));
       }
       if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));

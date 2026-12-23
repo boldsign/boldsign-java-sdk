@@ -14,9 +14,11 @@
 package com.boldsign.model;
 
 import java.util.Objects;
+import com.boldsign.model.DocumentWitness;
 import com.boldsign.model.FormField;
 import com.boldsign.model.PhoneNumber;
 import com.boldsign.model.RecipientNotificationSettings;
+import com.boldsign.model.WitnessSettings;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -532,6 +534,14 @@ public class TemplateRole {
   @SerializedName(SERIALIZED_NAME_ENABLE_QES)
   private Boolean enableQes;
 
+  public static final String SERIALIZED_NAME_WITNESSES = "witnesses";
+  @SerializedName(SERIALIZED_NAME_WITNESSES)
+  private List<DocumentWitness> witnesses;
+
+  public static final String SERIALIZED_NAME_WITNESS_SETTINGS = "witnessSettings";
+  @SerializedName(SERIALIZED_NAME_WITNESS_SETTINGS)
+  private WitnessSettings witnessSettings;
+
   public TemplateRole() {
   }
 
@@ -925,6 +935,52 @@ public class TemplateRole {
   }
 
 
+  public TemplateRole witnesses(List<DocumentWitness> witnesses) {
+    this.witnesses = witnesses;
+    return this;
+  }
+
+  public TemplateRole addWitnessesItem(DocumentWitness witnessesItem) {
+    if (this.witnesses == null) {
+      this.witnesses = new ArrayList<>();
+    }
+    this.witnesses.add(witnessesItem);
+    return this;
+  }
+
+  /**
+   * Get witnesses
+   * @return witnesses
+   */
+  @javax.annotation.Nullable
+  public List<DocumentWitness> getWitnesses() {
+    return witnesses;
+  }
+
+  public void setWitnesses(List<DocumentWitness> witnesses) {
+    this.witnesses = witnesses;
+  }
+
+
+  public TemplateRole witnessSettings(WitnessSettings witnessSettings) {
+    this.witnessSettings = witnessSettings;
+    return this;
+  }
+
+  /**
+   * Get witnessSettings
+   * @return witnessSettings
+   */
+  @javax.annotation.Nullable
+  public WitnessSettings getWitnessSettings() {
+    return witnessSettings;
+  }
+
+  public void setWitnessSettings(WitnessSettings witnessSettings) {
+    this.witnessSettings = witnessSettings;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -954,12 +1010,14 @@ public class TemplateRole {
         Objects.equals(this.allowRoleEdit, templateRole.allowRoleEdit) &&
         Objects.equals(this.allowRoleDelete, templateRole.allowRoleDelete) &&
         Objects.equals(this.recipientNotificationSettings, templateRole.recipientNotificationSettings) &&
-        Objects.equals(this.enableQes, templateRole.enableQes);
+        Objects.equals(this.enableQes, templateRole.enableQes) &&
+        Objects.equals(this.witnesses, templateRole.witnesses) &&
+        Objects.equals(this.witnessSettings, templateRole.witnessSettings);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(index, name, defaultSignerName, defaultSignerEmail, signerOrder, signerType, hostEmail, language, locale, signType, defaultGroupId, imposeAuthentication, phoneNumber, deliveryMode, allowFieldConfiguration, formFields, allowRoleEdit, allowRoleDelete, recipientNotificationSettings, enableQes);
+    return Objects.hash(index, name, defaultSignerName, defaultSignerEmail, signerOrder, signerType, hostEmail, language, locale, signType, defaultGroupId, imposeAuthentication, phoneNumber, deliveryMode, allowFieldConfiguration, formFields, allowRoleEdit, allowRoleDelete, recipientNotificationSettings, enableQes, witnesses, witnessSettings);
   }
 
   @Override
@@ -986,6 +1044,8 @@ public class TemplateRole {
     sb.append("    allowRoleDelete: ").append(toIndentedString(allowRoleDelete)).append("\n");
     sb.append("    recipientNotificationSettings: ").append(toIndentedString(recipientNotificationSettings)).append("\n");
     sb.append("    enableQes: ").append(toIndentedString(enableQes)).append("\n");
+    sb.append("    witnesses: ").append(toIndentedString(witnesses)).append("\n");
+    sb.append("    witnessSettings: ").append(toIndentedString(witnessSettings)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1434,6 +1494,87 @@ public class TemplateRole {
           map.put("enableQes", JSON.serialize(enableQes));
         }
     }
+    if (witnesses != null) {
+        if (isFileTypeOrListOfFiles(witnesses)) {
+            fileTypeFound = true;
+        }
+
+        if (witnesses.getClass().equals(java.io.File.class) ||
+            witnesses.getClass().equals(Integer.class) ||
+            witnesses.getClass().equals(String.class) ||
+            witnesses.getClass().equals(java.net.URI.class)||
+            witnesses.getClass().isEnum()) {
+            map.put("witnesses", witnesses);
+        } else if (isListOfFile(witnesses)) {
+            for(int i = 0; i< getListSize(witnesses); i++) {
+                map.put("witnesses", witnesses);
+            }
+        }
+        else {
+          List<String> objectList = new ArrayList<String>();
+          int index = 0;
+          for(Object item : witnesses) {
+            if(item instanceof URI || item instanceof String || item instanceof Integer || item instanceof Enum) {
+              objectList.add(item.toString());
+            }
+            else if (hasFileField(item.getClass())) {
+              Class<?> clazz = item.getClass();
+
+              @SuppressWarnings("unchecked")
+              Set<String> fields =
+                  (Set<String>) clazz.getField("openapiFields").get(null);
+
+              for (String field : fields) {
+                  Method getter =
+                      clazz.getMethod(
+                          "get" + field.substring(0,1).toUpperCase()
+                          + field.substring(1));
+
+                  Object value = getter.invoke(item);
+
+                  if (value != null) {
+                      if (java.io.File.class.isAssignableFrom(getter.getReturnType())) {
+                          fileTypeFound = true;
+                      }
+
+                      map.put(
+                          "witnesses[" + index + "]." + field,
+                          value
+                      );
+                  }
+              }
+            }
+            else {
+              String objectData = JSON.serialize(item);
+              objectList.add(objectData);
+            }
+            index++;
+          }
+          if (!objectList.isEmpty()) {
+            map.put("witnesses", objectList);
+          }
+        }
+    }
+    if (witnessSettings != null) {
+        if (isFileTypeOrListOfFiles(witnessSettings)) {
+            fileTypeFound = true;
+        }
+
+        if (witnessSettings.getClass().equals(java.io.File.class) ||
+            witnessSettings.getClass().equals(Integer.class) ||
+            witnessSettings.getClass().equals(String.class) ||
+            witnessSettings.getClass().equals(java.net.URI.class)||
+            witnessSettings.getClass().isEnum()) {
+            map.put("witnessSettings", witnessSettings);
+        } else if (isListOfFile(witnessSettings)) {
+            for(int i = 0; i< getListSize(witnessSettings); i++) {
+                map.put("witnessSettings", witnessSettings);
+            }
+        }
+        else {
+          map.put("witnessSettings", JSON.serialize(witnessSettings));
+        }
+    }
     } catch (Exception e) {
         throw new ApiException(e);
     }
@@ -1515,6 +1656,8 @@ public class TemplateRole {
     openapiFields.add("allowRoleDelete");
     openapiFields.add("recipientNotificationSettings");
     openapiFields.add("enableQes");
+    openapiFields.add("witnesses");
+    openapiFields.add("witnessSettings");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -1617,6 +1760,24 @@ public class TemplateRole {
       // validate the optional field `recipientNotificationSettings`
       if (jsonObj.get("recipientNotificationSettings") != null && !jsonObj.get("recipientNotificationSettings").isJsonNull()) {
         RecipientNotificationSettings.validateJsonElement(jsonObj.get("recipientNotificationSettings"));
+      }
+      if (jsonObj.get("witnesses") != null && !jsonObj.get("witnesses").isJsonNull()) {
+        JsonArray jsonArraywitnesses = jsonObj.getAsJsonArray("witnesses");
+        if (jsonArraywitnesses != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("witnesses").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `witnesses` to be an array in the JSON string but got `%s`", jsonObj.get("witnesses").toString()));
+          }
+
+          // validate the optional field `witnesses` (array)
+          for (int i = 0; i < jsonArraywitnesses.size(); i++) {
+            DocumentWitness.validateJsonElement(jsonArraywitnesses.get(i));
+          };
+        }
+      }
+      // validate the optional field `witnessSettings`
+      if (jsonObj.get("witnessSettings") != null && !jsonObj.get("witnessSettings").isJsonNull()) {
+        WitnessSettings.validateJsonElement(jsonObj.get("witnessSettings"));
       }
   }
 

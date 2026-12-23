@@ -39,6 +39,8 @@
 |**deliveryMode** | [**DeliveryModeEnum**](#DeliveryModeEnum) |  |  [optional] |
 |**authenticationSettings** | [**SignerAuthenticationSettings**](SignerAuthenticationSettings.md) |  |  [optional] |
 |**groupSigners** | [**List&lt;GroupSigner&gt;**](GroupSigner.md) |  |  [optional] |
+|**witnesses** | [**List&lt;DocumentWitnessDetails&gt;**](DocumentWitnessDetails.md) |  |  [optional] |
+|**witnessSettings** | [**WitnessSettingsDetails**](WitnessSettingsDetails.md) |  |  [optional] |
 
 
 

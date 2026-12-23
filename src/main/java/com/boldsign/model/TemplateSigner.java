@@ -16,6 +16,8 @@ package com.boldsign.model;
 import java.util.Objects;
 import com.boldsign.model.PhoneNumberWebhookModel;
 import com.boldsign.model.TemplateGroupSignerWebhookModel;
+import com.boldsign.model.TemplateWitnessWebhookModel;
+import com.boldsign.model.WitnessSettingsWebhookModel;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -184,6 +186,14 @@ public class TemplateSigner {
   public static final String SERIALIZED_NAME_ROLE_INDEX = "roleIndex";
   @SerializedName(SERIALIZED_NAME_ROLE_INDEX)
   private Integer roleIndex;
+
+  public static final String SERIALIZED_NAME_WITNESSES = "witnesses";
+  @SerializedName(SERIALIZED_NAME_WITNESSES)
+  private List<TemplateWitnessWebhookModel> witnesses;
+
+  public static final String SERIALIZED_NAME_WITNESS_SETTINGS = "witnessSettings";
+  @SerializedName(SERIALIZED_NAME_WITNESS_SETTINGS)
+  private WitnessSettingsWebhookModel witnessSettings;
 
   public TemplateSigner() {
   }
@@ -557,6 +567,52 @@ public class TemplateSigner {
   }
 
 
+  public TemplateSigner witnesses(List<TemplateWitnessWebhookModel> witnesses) {
+    this.witnesses = witnesses;
+    return this;
+  }
+
+  public TemplateSigner addWitnessesItem(TemplateWitnessWebhookModel witnessesItem) {
+    if (this.witnesses == null) {
+      this.witnesses = new ArrayList<>();
+    }
+    this.witnesses.add(witnessesItem);
+    return this;
+  }
+
+  /**
+   * Get witnesses
+   * @return witnesses
+   */
+  @javax.annotation.Nullable
+  public List<TemplateWitnessWebhookModel> getWitnesses() {
+    return witnesses;
+  }
+
+  public void setWitnesses(List<TemplateWitnessWebhookModel> witnesses) {
+    this.witnesses = witnesses;
+  }
+
+
+  public TemplateSigner witnessSettings(WitnessSettingsWebhookModel witnessSettings) {
+    this.witnessSettings = witnessSettings;
+    return this;
+  }
+
+  /**
+   * Get witnessSettings
+   * @return witnessSettings
+   */
+  @javax.annotation.Nullable
+  public WitnessSettingsWebhookModel getWitnessSettings() {
+    return witnessSettings;
+  }
+
+  public void setWitnessSettings(WitnessSettingsWebhookModel witnessSettings) {
+    this.witnessSettings = witnessSettings;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -585,12 +641,14 @@ public class TemplateSigner {
         Objects.equals(this.hostUserId, templateSigner.hostUserId) &&
         Objects.equals(this.imposeAuthentication, templateSigner.imposeAuthentication) &&
         Objects.equals(this.allowFieldConfiguration, templateSigner.allowFieldConfiguration) &&
-        Objects.equals(this.roleIndex, templateSigner.roleIndex);
+        Objects.equals(this.roleIndex, templateSigner.roleIndex) &&
+        Objects.equals(this.witnesses, templateSigner.witnesses) &&
+        Objects.equals(this.witnessSettings, templateSigner.witnessSettings);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(signerName, signerRole, signerEmail, groupSigners, phoneNumber, enableAccessCode, enableEmailOTP, status, userId, order, signerType, signType, groupId, hostEmail, hostName, hostUserId, imposeAuthentication, allowFieldConfiguration, roleIndex);
+    return Objects.hash(signerName, signerRole, signerEmail, groupSigners, phoneNumber, enableAccessCode, enableEmailOTP, status, userId, order, signerType, signType, groupId, hostEmail, hostName, hostUserId, imposeAuthentication, allowFieldConfiguration, roleIndex, witnesses, witnessSettings);
   }
 
   @Override
@@ -616,6 +674,8 @@ public class TemplateSigner {
     sb.append("    imposeAuthentication: ").append(toIndentedString(imposeAuthentication)).append("\n");
     sb.append("    allowFieldConfiguration: ").append(toIndentedString(allowFieldConfiguration)).append("\n");
     sb.append("    roleIndex: ").append(toIndentedString(roleIndex)).append("\n");
+    sb.append("    witnesses: ").append(toIndentedString(witnesses)).append("\n");
+    sb.append("    witnessSettings: ").append(toIndentedString(witnessSettings)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1044,6 +1104,87 @@ public class TemplateSigner {
           map.put("roleIndex", JSON.serialize(roleIndex));
         }
     }
+    if (witnesses != null) {
+        if (isFileTypeOrListOfFiles(witnesses)) {
+            fileTypeFound = true;
+        }
+
+        if (witnesses.getClass().equals(java.io.File.class) ||
+            witnesses.getClass().equals(Integer.class) ||
+            witnesses.getClass().equals(String.class) ||
+            witnesses.getClass().equals(java.net.URI.class)||
+            witnesses.getClass().isEnum()) {
+            map.put("witnesses", witnesses);
+        } else if (isListOfFile(witnesses)) {
+            for(int i = 0; i< getListSize(witnesses); i++) {
+                map.put("witnesses", witnesses);
+            }
+        }
+        else {
+          List<String> objectList = new ArrayList<String>();
+          int index = 0;
+          for(Object item : witnesses) {
+            if(item instanceof URI || item instanceof String || item instanceof Integer || item instanceof Enum) {
+              objectList.add(item.toString());
+            }
+            else if (hasFileField(item.getClass())) {
+              Class<?> clazz = item.getClass();
+
+              @SuppressWarnings("unchecked")
+              Set<String> fields =
+                  (Set<String>) clazz.getField("openapiFields").get(null);
+
+              for (String field : fields) {
+                  Method getter =
+                      clazz.getMethod(
+                          "get" + field.substring(0,1).toUpperCase()
+                          + field.substring(1));
+
+                  Object value = getter.invoke(item);
+
+                  if (value != null) {
+                      if (java.io.File.class.isAssignableFrom(getter.getReturnType())) {
+                          fileTypeFound = true;
+                      }
+
+                      map.put(
+                          "witnesses[" + index + "]." + field,
+                          value
+                      );
+                  }
+              }
+            }
+            else {
+              String objectData = JSON.serialize(item);
+              objectList.add(objectData);
+            }
+            index++;
+          }
+          if (!objectList.isEmpty()) {
+            map.put("witnesses", objectList);
+          }
+        }
+    }
+    if (witnessSettings != null) {
+        if (isFileTypeOrListOfFiles(witnessSettings)) {
+            fileTypeFound = true;
+        }
+
+        if (witnessSettings.getClass().equals(java.io.File.class) ||
+            witnessSettings.getClass().equals(Integer.class) ||
+            witnessSettings.getClass().equals(String.class) ||
+            witnessSettings.getClass().equals(java.net.URI.class)||
+            witnessSettings.getClass().isEnum()) {
+            map.put("witnessSettings", witnessSettings);
+        } else if (isListOfFile(witnessSettings)) {
+            for(int i = 0; i< getListSize(witnessSettings); i++) {
+                map.put("witnessSettings", witnessSettings);
+            }
+        }
+        else {
+          map.put("witnessSettings", JSON.serialize(witnessSettings));
+        }
+    }
     } catch (Exception e) {
         throw new ApiException(e);
     }
@@ -1124,6 +1265,8 @@ public class TemplateSigner {
     openapiFields.add("imposeAuthentication");
     openapiFields.add("allowFieldConfiguration");
     openapiFields.add("roleIndex");
+    openapiFields.add("witnesses");
+    openapiFields.add("witnessSettings");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -1200,6 +1343,24 @@ public class TemplateSigner {
       }
       if ((jsonObj.get("imposeAuthentication") != null && !jsonObj.get("imposeAuthentication").isJsonNull()) && !jsonObj.get("imposeAuthentication").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `imposeAuthentication` to be a primitive type in the JSON string but got `%s`", jsonObj.get("imposeAuthentication").toString()));
+      }
+      if (jsonObj.get("witnesses") != null && !jsonObj.get("witnesses").isJsonNull()) {
+        JsonArray jsonArraywitnesses = jsonObj.getAsJsonArray("witnesses");
+        if (jsonArraywitnesses != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("witnesses").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `witnesses` to be an array in the JSON string but got `%s`", jsonObj.get("witnesses").toString()));
+          }
+
+          // validate the optional field `witnesses` (array)
+          for (int i = 0; i < jsonArraywitnesses.size(); i++) {
+            TemplateWitnessWebhookModel.validateJsonElement(jsonArraywitnesses.get(i));
+          };
+        }
+      }
+      // validate the optional field `witnessSettings`
+      if (jsonObj.get("witnessSettings") != null && !jsonObj.get("witnessSettings").isJsonNull()) {
+        WitnessSettingsWebhookModel.validateJsonElement(jsonObj.get("witnessSettings"));
       }
   }
 

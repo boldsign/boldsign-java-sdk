@@ -3316,6 +3316,7 @@ public class DocumentApi {
      * Build call for getEmbeddedSignLink
      * @param documentId  (required)
      * @param signerEmail  (optional)
+     * @param witnessEmail  (optional)
      * @param countryCode  (optional)
      * @param phoneNumber  (optional)
      * @param signLinkValidTill  (optional)
@@ -3331,7 +3332,7 @@ public class DocumentApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getEmbeddedSignLinkCall(String documentId, String signerEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getEmbeddedSignLinkCall(String documentId, String signerEmail, String witnessEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3363,6 +3364,10 @@ public class DocumentApi {
 
         if (signerEmail != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("SignerEmail", signerEmail));
+        }
+
+        if (witnessEmail != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("WitnessEmail", witnessEmail));
         }
 
         if (countryCode != null) {
@@ -3440,13 +3445,13 @@ public class DocumentApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getEmbeddedSignLinkValidateBeforeCall(String documentId, String signerEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getEmbeddedSignLinkValidateBeforeCall(String documentId, String signerEmail, String witnessEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'documentId' is set
         if (documentId == null) {
             throw new ApiException("Missing the required parameter 'documentId' when calling getEmbeddedSignLink(Async)");
         }
 
-        return getEmbeddedSignLinkCall(documentId, signerEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl, _callback);
+        return getEmbeddedSignLinkCall(documentId, signerEmail, witnessEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl, _callback);
 
     }
 
@@ -3455,6 +3460,7 @@ public class DocumentApi {
      * 
      * @param documentId  (required)
      * @param signerEmail  (optional)
+     * @param witnessEmail  (optional)
      * @param countryCode  (optional)
      * @param phoneNumber  (optional)
      * @param signLinkValidTill  (optional)
@@ -3469,8 +3475,8 @@ public class DocumentApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    public EmbeddedSigningLink getEmbeddedSignLink(String documentId, String signerEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl) throws ApiException {
-        ApiResponse<EmbeddedSigningLink> localVarResp = getEmbeddedSignLinkWithHttpInfo(documentId, signerEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl);
+    public EmbeddedSigningLink getEmbeddedSignLink(String documentId, String signerEmail, String witnessEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl) throws ApiException {
+        ApiResponse<EmbeddedSigningLink> localVarResp = getEmbeddedSignLinkWithHttpInfo(documentId, signerEmail, witnessEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl);
         return localVarResp.getData();
     }
 
@@ -3479,6 +3485,7 @@ public class DocumentApi {
      * 
      * @param documentId  (required)
      * @param signerEmail  (optional)
+     * @param witnessEmail  (optional)
      * @param countryCode  (optional)
      * @param phoneNumber  (optional)
      * @param signLinkValidTill  (optional)
@@ -3493,8 +3500,8 @@ public class DocumentApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmbeddedSigningLink> getEmbeddedSignLinkWithHttpInfo(String documentId, String signerEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl) throws ApiException {
-        okhttp3.Call localVarCall = getEmbeddedSignLinkValidateBeforeCall(documentId, signerEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl, null);
+    public ApiResponse<EmbeddedSigningLink> getEmbeddedSignLinkWithHttpInfo(String documentId, String signerEmail, String witnessEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl) throws ApiException {
+        okhttp3.Call localVarCall = getEmbeddedSignLinkValidateBeforeCall(documentId, signerEmail, witnessEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl, null);
         Type localVarReturnType = new TypeToken<EmbeddedSigningLink>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3504,6 +3511,7 @@ public class DocumentApi {
      * 
      * @param documentId  (required)
      * @param signerEmail  (optional)
+     * @param witnessEmail  (optional)
      * @param countryCode  (optional)
      * @param phoneNumber  (optional)
      * @param signLinkValidTill  (optional)
@@ -3519,9 +3527,9 @@ public class DocumentApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getEmbeddedSignLinkAsync(String documentId, String signerEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl, final ApiCallback<EmbeddedSigningLink> _callback) throws ApiException {
+    public okhttp3.Call getEmbeddedSignLinkAsync(String documentId, String signerEmail, String witnessEmail, String countryCode, String phoneNumber, OffsetDateTime signLinkValidTill, URI redirectUrl, final ApiCallback<EmbeddedSigningLink> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getEmbeddedSignLinkValidateBeforeCall(documentId, signerEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl, _callback);
+        okhttp3.Call localVarCall = getEmbeddedSignLinkValidateBeforeCall(documentId, signerEmail, witnessEmail, countryCode, phoneNumber, signLinkValidTill, redirectUrl, _callback);
         Type localVarReturnType = new TypeToken<EmbeddedSigningLink>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

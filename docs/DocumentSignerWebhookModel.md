@@ -34,6 +34,8 @@
 |**lastReminderSentOn** | **OffsetDateTime** |  |  [optional] |
 |**authenticationRetryCount** | **Integer** |  |  [optional] |
 |**authenticationSettings** | [**SignerAuthenticationWebhookModel**](SignerAuthenticationWebhookModel.md) |  |  [optional] |
+|**witnesses** | [**List&lt;DocumentWitnessWebhookModel&gt;**](DocumentWitnessWebhookModel.md) |  |  [optional] |
+|**witnessSettings** | [**WitnessSettingsWebhookModel**](WitnessSettingsWebhookModel.md) |  |  [optional] |
 
 
 

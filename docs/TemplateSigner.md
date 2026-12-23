@@ -26,6 +26,8 @@
 |**imposeAuthentication** | **String** |  |  [optional] |
 |**allowFieldConfiguration** | **Boolean** |  |  [optional] |
 |**roleIndex** | **Integer** |  |  [optional] |
+|**witnesses** | [**List&lt;TemplateWitnessWebhookModel&gt;**](TemplateWitnessWebhookModel.md) |  |  [optional] |
+|**witnessSettings** | [**WitnessSettingsWebhookModel**](WitnessSettingsWebhookModel.md) |  |  [optional] |
 
 
 

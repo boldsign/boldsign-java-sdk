@@ -26,6 +26,8 @@
 |**signType** | [**SignTypeEnum**](#SignTypeEnum) |  |  [optional] |
 |**groupId** | **String** |  |  [optional] |
 |**groupSigners** | [**List&lt;TemplateGroupSigner&gt;**](TemplateGroupSigner.md) |  |  [optional] |
+|**witnesses** | [**List&lt;TemplateWitnessDetails&gt;**](TemplateWitnessDetails.md) |  |  [optional] |
+|**witnessSettings** | [**WitnessSettingsDetails**](WitnessSettingsDetails.md) |  |  [optional] |
 
 
 

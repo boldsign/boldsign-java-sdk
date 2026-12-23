@@ -43,6 +43,10 @@
 |**backgroundHexColor** | **String** |  |  [optional] |
 |**resizeOption** | [**ResizeOptionEnum**](#ResizeOptionEnum) |  |  [optional] |
 |**isMasked** | **Boolean** |  |  [optional] |
+|**numberFormatSettings** | [**NumberFormatSettings**](NumberFormatSettings.md) |  |  [optional] |
+|**currencyFormatSettings** | [**CurrencyFormatSettings**](CurrencyFormatSettings.md) |  |  [optional] |
+|**customFormatSettings** | [**CustomFormatSettings**](CustomFormatSettings.md) |  |  [optional] |
+|**formulaFormatType** | [**FormulaFormatTypeEnum**](#FormulaFormatTypeEnum) |  |  [optional] |
 
 
 
@@ -90,6 +94,7 @@
 | EMAIL_ADDRESS | &quot;EmailAddress&quot; |
 | CURRENCY | &quot;Currency&quot; |
 | CUSTOM_REGEX | &quot;CustomRegex&quot; |
+| CUSTOM_FORMAT | &quot;CustomFormat&quot; |
 
 
 
@@ -121,6 +126,17 @@
 | GROW_BOTH | &quot;GrowBoth&quot; |
 | FIXED | &quot;Fixed&quot; |
 | AUTO_RESIZE_FONT | &quot;AutoResizeFont&quot; |
+
+
+
+## Enum: FormulaFormatTypeEnum
+
+| Name | Value |
+|---- | -----|
+| NONE | &quot;None&quot; |
+| NUMBER | &quot;Number&quot; |
+| DATE_TIME | &quot;DateTime&quot; |
+| CURRENCY | &quot;Currency&quot; |
 
 
 

@@ -115,6 +115,8 @@
 | KBA_RESET | &quot;KBAReset&quot; |
 | KBA_ADDED | &quot;KBAAdded&quot; |
 | KBA_REMOVED | &quot;KBARemoved&quot; |
+| WITNESS_ADDED | &quot;WitnessAdded&quot; |
+| WITNESS_MODIFIED | &quot;WitnessModified&quot; |
 
 
 

@@ -32,7 +32,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.boldsign</groupId>
   <artifactId>boldsign-java</artifactId>
-  <version>8.0.0</version>
+  <version>8.0.1</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -48,7 +48,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.boldsign:boldsign-java:8.0.0"
+     implementation "com.boldsign:boldsign-java:8.0.1"
   }
 ```
 
@@ -62,7 +62,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/boldsign-java-8.0.0.jar`
+* `target/boldsign-java-8.0.1.jar`
 * `target/lib/*.jar`
 
 ## Getting Started
@@ -251,10 +251,12 @@ Class | Method | HTTP request | Description
  - [CreateTemplateRequest](docs/CreateTemplateRequest.md)
  - [CreateUser](docs/CreateUser.md)
  - [Creators](docs/Creators.md)
+ - [CurrencyFormatSettings](docs/CurrencyFormatSettings.md)
  - [CustomDomainSettings](docs/CustomDomainSettings.md)
  - [CustomFieldCollection](docs/CustomFieldCollection.md)
  - [CustomFieldMessage](docs/CustomFieldMessage.md)
  - [CustomFormField](docs/CustomFormField.md)
+ - [CustomFormatSettings](docs/CustomFormatSettings.md)
  - [Date](docs/Date.md)
  - [DeleteCustomFieldReply](docs/DeleteCustomFieldReply.md)
  - [Document](docs/Document.md)
@@ -278,11 +280,16 @@ Class | Method | HTTP request | Description
  - [DocumentSignerDetails](docs/DocumentSignerDetails.md)
  - [DocumentSignerWebhookModel](docs/DocumentSignerWebhookModel.md)
  - [DocumentTags](docs/DocumentTags.md)
+ - [DocumentWitness](docs/DocumentWitness.md)
+ - [DocumentWitnessDetails](docs/DocumentWitnessDetails.md)
+ - [DocumentWitnessWebhookModel](docs/DocumentWitnessWebhookModel.md)
  - [DownloadImageRequest](docs/DownloadImageRequest.md)
  - [EditDocumentFile](docs/EditDocumentFile.md)
  - [EditDocumentJsonFile](docs/EditDocumentJsonFile.md)
  - [EditDocumentRequest](docs/EditDocumentRequest.md)
  - [EditDocumentSigner](docs/EditDocumentSigner.md)
+ - [EditDocumentWitness](docs/EditDocumentWitness.md)
+ - [EditDocumentWitnessSettings](docs/EditDocumentWitnessSettings.md)
  - [EditFormField](docs/EditFormField.md)
  - [EditSenderIdentityRequest](docs/EditSenderIdentityRequest.md)
  - [EditTemplateRequest](docs/EditTemplateRequest.md)
@@ -343,6 +350,7 @@ Class | Method | HTTP request | Description
  - [MergeAndSendForSignForm](docs/MergeAndSendForSignForm.md)
  - [ModificationDetails](docs/ModificationDetails.md)
  - [NotificationSettings](docs/NotificationSettings.md)
+ - [NumberFormatSettings](docs/NumberFormatSettings.md)
  - [PageDetails](docs/PageDetails.md)
  - [PhoneNumber](docs/PhoneNumber.md)
  - [PhoneNumberWebhookModel](docs/PhoneNumberWebhookModel.md)
@@ -392,6 +400,7 @@ Class | Method | HTTP request | Description
  - [TemplateProperties](docs/TemplateProperties.md)
  - [TemplateRecords](docs/TemplateRecords.md)
  - [TemplateRole](docs/TemplateRole.md)
+ - [TemplateRoleWitness](docs/TemplateRoleWitness.md)
  - [TemplateSender](docs/TemplateSender.md)
  - [TemplateSenderDetail](docs/TemplateSenderDetail.md)
  - [TemplateSenderDetails](docs/TemplateSenderDetails.md)
@@ -404,6 +413,8 @@ Class | Method | HTTP request | Description
  - [TemplateTag](docs/TemplateTag.md)
  - [TemplateTeamShare](docs/TemplateTeamShare.md)
  - [TemplateTeamShareRequest](docs/TemplateTeamShareRequest.md)
+ - [TemplateWitnessDetails](docs/TemplateWitnessDetails.md)
+ - [TemplateWitnessWebhookModel](docs/TemplateWitnessWebhookModel.md)
  - [TextTagDefinition](docs/TextTagDefinition.md)
  - [TextTagOffset](docs/TextTagOffset.md)
  - [UpdateGroupContact](docs/UpdateGroupContact.md)
@@ -421,6 +432,9 @@ Class | Method | HTTP request | Description
  - [WebhookContext](docs/WebhookContext.md)
  - [WebhookEvent](docs/WebhookEvent.md)
  - [WebhookEventMetadata](docs/WebhookEventMetadata.md)
+ - [WitnessSettings](docs/WitnessSettings.md)
+ - [WitnessSettingsDetails](docs/WitnessSettingsDetails.md)
+ - [WitnessSettingsWebhookModel](docs/WitnessSettingsWebhookModel.md)
 
 
 <a id="documentation-for-authorization"></a>
