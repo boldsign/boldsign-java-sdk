@@ -30,7 +30,7 @@ public class TemplateSendDocument
             role.setSignerEmail("richard@cubeflakes.com");
             role.setSignerType(Role.SignerTypeEnum.SIGNER);
             role.setFormFields(java.util.Arrays.asList(formField));
-            String templateId = "87d75789-1788-4d3f-a621-1c516c376b43";  
+            String templateId = "YOUR_TEMPLATE_ID";  
             SendForSignFromTemplateForm sendForSignFromTemplate = new SendForSignFromTemplateForm();
             templateApi.sendUsingTemplate(templateId, sendForSignFromTemplate);
             System.out.println("Document sent for signing using template successfully!");
